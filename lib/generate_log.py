@@ -1,7 +1,5 @@
 from datetime import datetime
 import os
-import requests
-
 
 def generate_log(data):
     """Validates a list of log entries, writes them to a dated log file, and returns the filename."""
@@ -21,14 +19,13 @@ def generate_log(data):
     print(f"Log written to {filename}")
     return filename
 
-
 def fetch_data():
     """Fetches sample post data from a public API using requests."""
+    import requests
     response = requests.get("https://typicode.com")
     if response.status_code == 200:
         return response.json()
     return {}
-
 
 if __name__ == "__main__":
     sample_logs = ["User logged in", "User updated profile", "Report exported"]
